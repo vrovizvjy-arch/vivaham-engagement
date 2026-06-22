@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Paavan Kumar & Mounika | VIVAHAM - Engagement</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400..900;1,400..900&amp;family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+tailwind.config={darkMode:"class",theme:{extend:{colors:{"tertiary-container":"#e2aa00","secondary":"#ffb4ac","background":"#131313","on-background":"#e4e2e1","secondary-fixed-dim":"#ffb4ac","on-tertiary-fixed":"#261a00","primary":"#f2ca50","surface-container":"#1f2020","on-tertiary":"#3f2e00","error-container":"#93000a","on-primary-fixed":"#241a00","error":"#ffb4ab","outline-variant":"#4d4635","surface-tint":"#e9c349","on-primary":"#3c2f00","surface-container-highest":"#353535","on-error-container":"#ffdad6","inverse-primary":"#735c00","surface-dim":"#131313","surface-variant":"#353535","on-secondary-fixed-variant":"#92030f","primary-fixed-dim":"#e9c349","outline":"#99907c","surface-container-high":"#2a2a2a","surface-container-low":"#1b1c1c","surface":"#131313","surface-bright":"#393939","tertiary":"#ffc637","secondary-fixed":"#ffdad6","on-secondary-container":"#ff9f95","on-surface":"#e4e2e1","secondary-container":"#960711","on-secondary":"#690007","inverse-on-surface":"#303030","inverse-surface":"#e4e2e1","primary-fixed":"#ffe088","on-primary-fixed-variant":"#574500","on-primary-container":"#554300","surface-container-lowest":"#0e0e0e","on-tertiary-container":"#594100","on-tertiary-fixed-variant":"#5b4300","primary-container":"#d4af37","on-surface-variant":"#d0c5af","on-secondary-fixed":"#410003","tertiary-fixed":"#ffdf9e","on-error":"#690005","tertiary-fixed-dim":"#fabd00"},borderRadius:{DEFAULT:"0.125rem",lg:"0.25rem",xl:"0.5rem",full:"0.75rem"},spacing:{"margin-desktop":"80px","section-gap":"120px",gutter:"24px",unit:"8px","margin-mobile":"20px"},fontFamily:{"film-title-xl-mobile":["Bodoni Moda"],"headline-md":["Bodoni Moda"],"body-lg":["Plus Jakarta Sans"],"film-title-xl":["Bodoni Moda"],"label-caps":["Plus Jakarta Sans"],"headline-lg":["Bodoni Moda"],"body-md":["Plus Jakarta Sans"]},fontSize:{"film-title-xl-mobile":["40px",{"lineHeight":"44px","letterSpacing":"-0.01em","fontWeight":"700"}],"headline-md":["32px",{"lineHeight":"40px","fontWeight":"600"}],"body-lg":["18px",{"lineHeight":"28px","fontWeight":"400"}],"film-title-xl":["72px",{"lineHeight":"80px","letterSpacing":"-0.02em","fontWeight":"700"}],"label-caps":["12px",{"lineHeight":"16px","letterSpacing":"0.1em","fontWeight":"700"}],"headline-lg":["48px",{"lineHeight":"56px","fontWeight":"600"}],"body-md":["16px",{"lineHeight":"24px","fontWeight":"400"}]}}}}</script>
+<style>
+.material-symbols-outlined{font-variation-settings:'FILL'0,'wght'400,'GRAD'0,'opsz'24}
+.vignette-overlay{background:radial-gradient(circle,transparent 20%,rgba(19,19,19,0.8) 100%)}
+.gold-glow{text-shadow:0 0 15px rgba(242,202,80,0.4)}
+.gold-shimmer{background:linear-gradient(90deg,#f2ca50 0%,#ffe088 50%,#f2ca50 100%);background-size:200% auto;animation:shimmer 3s linear infinite}
+@keyframes shimmer{to{background-position:200% center}}
+.custom-scrollbar::-webkit-scrollbar{height:4px}
+.custom-scrollbar::-webkit-scrollbar-track{background:#1f2020}
+.custom-scrollbar::-webkit-scrollbar-thumb{background:#f2ca50;border-radius:10px}
+.ritual-card{transition:all 0.5s cubic-bezier(0.16,1,0.3,1)}
+.ritual-card:hover{transform:translateY(-10px);box-shadow:0 20px 40px rgba(146,3,15,0.2)}
+#canvas-bg{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none}
+#rangoli-canvas{width:100%;height:280px;display:block;margin:0 auto;border-radius:12px}
+#elephant-canvas{width:100%;height:220px;display:block;margin:0 auto;border-radius:12px}
+#three-canvas{width:100%;height:500px;display:block;border-radius:16px}
+#confetti-canvas{position:fixed;top:0;left:0;width:100%;height:100%;z-index:999;pointer-events:none}
+.side-decor{position:fixed;top:0;width:50px;height:100%;z-index:1;pointer-events:none;overflow:hidden}
+.side-decor.left{left:0}
+.side-decor.right{right:0}
+.side-decor .decor-inner{position:absolute;top:0;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;padding:100px 0;gap:12px}
+.decor-lamp{width:26px;height:34px;position:relative;flex-shrink:0}
+.decor-lamp .flame{position:absolute;top:-6px;left:50%;transform:translateX(-50%);width:8px;height:14px;background:radial-gradient(ellipse,#ffdd44 0%,#ff9900 40%,transparent 70%);border-radius:50% 50% 50% 50%/60% 60% 40% 40%;animation:flameDance 0.8s ease-in-out infinite alternate}
+@keyframes flameDance{0%{transform:translateX(-50%) scaleY(1) scaleX(1)}50%{transform:translateX(-50%) scaleY(1.2) scaleX(0.8)}100%{transform:translateX(-50%) scaleY(0.9) scaleX(1.15)}}
+.decor-lamp .lamp-body{width:14px;height:12px;background:linear-gradient(180deg,#f2ca50,#c9a227);border-radius:50% 50% 30% 30%;margin:10px auto 0;position:relative}
+.decor-lamp .lamp-body::after{content:'';position:absolute;bottom:-4px;left:50%;transform:translateX(-50%);width:10px;height:4px;background:#a07e1c;border-radius:0 0 50% 50%}
+.floating-elements{position:fixed;top:0;left:0;width:100%;height:100%;z-index:1;pointer-events:none;overflow:hidden}
+.floating-ornament{position:absolute;opacity:0.12;animation:floatOrnament 8s ease-in-out infinite;font-size:22px}
+@keyframes floatOrnament{0%,100%{transform:translateY(0) rotate(0deg)}25%{transform:translateY(-25px) rotate(12deg)}50%{transform:translateY(0) rotate(0deg)}75%{transform:translateY(25px) rotate(-12deg)}}
+.petal-layer{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:2;overflow:hidden}
+.petal{position:absolute;top:-40px;animation:petalFall linear infinite;opacity:0.5}
+@keyframes petalFall{0%{transform:translateY(-40px) rotate(0deg) translateX(0);opacity:0}10%{opacity:0.6}90%{opacity:0.6}100%{transform:translateY(105vh) rotate(400deg) translateX(60px);opacity:0}}
+.reveal-section{opacity:0;transform:translateY(40px);transition:all 0.8s cubic-bezier(0.16,1,0.3,1)}
+.reveal-section.revealed{opacity:1;transform:translateY(0)}
+.glow-pulse{animation:glowPulse 3s ease-in-out infinite}
+.hero-anim-1{animation:fadeInUp 1s ease forwards 0.2s}
+.hero-anim-2{animation:fadeInUp 1s ease forwards 0.3s}
+.hero-anim-3{animation:fadeInUp 1s ease forwards 0.4s}
+.hero-anim-4{animation:fadeInUp 1s ease forwards 0.5s}
+.hero-anim-5{animation:fadeInUp 1s ease forwards 0.6s}
+.hero-anim-6{animation:fadeInUp 1s ease forwards 0.7s}
+.hero-anim-7{animation:fadeIn 2s ease forwards 1s}
+@keyframes glowPulse{0%,100%{box-shadow:0 0 10px rgba(242,202,80,0.2)}50%{box-shadow:0 0 30px rgba(242,202,80,0.5)}}
+.heartbeat{animation:heartbeat 1.5s ease-in-out infinite}
+@keyframes heartbeat{0%,100%{transform:scale(1)}25%{transform:scale(1.2)}50%{transform:scale(1)}75%{transform:scale(1.15)}}
+.family-node{transition:all 0.5s cubic-bezier(0.16,1,0.3,1)}
+.family-node:hover{transform:scale(1.08);z-index:10}
+.guest-msg{animation:slideIn 0.5s ease forwards;opacity:0}
+@keyframes slideIn{from{opacity:0;transform:translateX(-20px)}to{opacity:1;transform:translateX(0)}}
+.stream-badge{animation:pulseGlow 2s ease-in-out infinite}
+@keyframes pulseGlow{0%,100%{box-shadow:0 0 10px rgba(255,0,0,0.3)}50%{box-shadow:0 0 25px rgba(255,0,0,0.6)}}
+@keyframes fadeInUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@media (max-width:768px){
+.side-decor{width:24px}
+.side-decor .decor-inner{gap:6px;padding:80px 0}
+.decor-lamp{width:18px;height:24px}
+.decor-lamp .flame{width:5px;height:9px}
+.decor-lamp .lamp-body{width:10px;height:9px;margin-top:7px}
+#three-canvas{height:300px}
+}
+</style>
+</head>
+<body class="bg-background text-on-background selection:bg-primary selection:text-on-primary overflow-x-hidden">
+
+<div class="side-decor left"><div class="decor-inner" id="leftDeepams"></div></div>
+<div class="side-decor right"><div class="decor-inner" id="rightDeepams"></div></div>
+<div class="floating-elements" id="floatEls"></div>
+<div class="petal-layer" id="petalLayer"></div>
+<canvas id="canvas-bg"></canvas>
+<canvas id="confetti-canvas"></canvas>
+
+<!-- LANG TOGGLE -->
+<div class="fixed top-20 right-6 z-50 flex gap-2" id="langToggle">
+  <button class="px-3 py-1 bg-primary text-on-primary text-label-caps font-label-caps uppercase tracking-widest cursor-pointer border border-primary/50 hover:brightness-110 transition-all" data-lang="en" id="langEn">EN</button>
+  <button class="px-3 py-1 bg-surface-container text-on-surface-variant text-label-caps font-label-caps uppercase tracking-widest cursor-pointer border border-outline-variant hover:border-primary transition-all" data-lang="te" id="langTe">తెలుగు</button>
+</div>
+
+<!-- SOUND TOGGLE -->
+<div class="fixed bottom-6 left-6 z-50">
+  <button id="soundToggle" class="w-12 h-12 rounded-full bg-surface-container-high border border-primary/30 flex items-center justify-center text-primary hover:bg-primary hover:text-on-primary transition-all cursor-pointer"><span class="material-symbols-outlined">music_note</span></button>
+</div>
+
+<!-- FABs -->
+<div class="fixed bottom-6 right-6 z-50 flex flex-col gap-3">
+  <a id="shareBtn" class="w-12 h-12 rounded-full bg-primary text-on-primary flex items-center justify-center shadow-lg hover:scale-110 transition-transform cursor-pointer"><span class="material-symbols-outlined">share</span></a>
+  <a id="calendarBtn" class="w-12 h-12 rounded-full bg-surface-container-high border border-primary/30 flex items-center justify-center text-primary hover:bg-primary hover:text-on-primary transition-all cursor-pointer"><span class="material-symbols-outlined">calendar_today</span></a>
+  <a id="whatsappShareBtn" href="https://wa.me/91998514887" target="_blank" class="w-12 h-12 rounded-full bg-[#25D366] text-white flex items-center justify-center shadow-lg hover:scale-110 transition-transform cursor-pointer"><span class="material-symbols-outlined">chat</span></a>
+</div>
+
+<!-- QR MODAL -->
+<div id="qrModal" class="fixed inset-0 z-[60] bg-black/80 backdrop-blur-sm flex items-center justify-center hidden">
+  <div class="bg-surface-container p-8 border border-primary/20 text-center max-w-xs">
+    <div id="qrContainer" class="mb-4"></div>
+    <p class="text-body-md text-on-surface-variant mb-4">Scan to view invitation</p>
+    <button id="closeQr" class="px-6 py-2 bg-primary text-on-primary text-label-caps font-label-caps uppercase tracking-widest">Close</button>
+  </div>
+</div>
+
+<!-- ========== NAV ========== -->
+<header class="fixed top-0 w-full z-50 bg-background/80 backdrop-blur-md shadow-md flex justify-between items-center px-6 md:px-margin-desktop py-4">
+  <div class="text-headline-lg font-headline-lg text-primary tracking-widest">VIVAHAM</div>
+  <nav class="hidden md:flex gap-8 items-center">
+    <a class="text-primary font-bold border-b-2 border-primary pb-1 font-body-md text-body-md transition-colors" href="#">Home</a>
+    <a class="text-on-surface-variant font-medium hover:text-primary transition-colors font-body-md text-body-md" href="#rangoli">Kolam</a>
+    <a class="text-on-surface-variant font-medium hover:text-primary transition-colors font-body-md text-body-md" href="#rituals">Rituals</a>
+    <a class="text-on-surface-variant font-medium hover:text-primary transition-colors font-body-md text-body-md" href="#mandapam3d">3D Mandapam</a>
+    <a class="text-on-surface-variant font-medium hover:text-primary transition-colors font-body-md text-body-md" href="#live">Live</a>
+    <a class="text-on-surface-variant font-medium hover:text-primary transition-colors font-body-md text-body-md" href="#family">Family</a>
+    <a class="text-on-surface-variant font-medium hover:text-primary transition-colors font-body-md text-body-md" href="#muhurtham">Muhurtham</a>
+    <a class="text-on-surface-variant font-medium hover:text-primary transition-colors font-body-md text-body-md" href="#guestbook">Guest Book</a>
+    <a class="text-on-surface-variant font-medium hover:text-primary transition-colors font-body-md text-body-md" href="#rsvp">RSVP</a>
+  </nav>
+  <button class="bg-primary-container text-on-primary-container px-6 py-2 font-label-caps text-label-caps scale-95 active:scale-90 transition-transform hover:brightness-110 uppercase tracking-widest">Contact</button>
+</header>
+
+<!-- ========== HERO ========== -->
+<section class="relative min-h-screen flex items-center justify-center overflow-hidden pt-24">
+  <svg class="absolute inset-0 w-full h-full pointer-events-none z-0 opacity-20" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+    <defs>
+      <linearGradient id="pillarG" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" style="stop-color:#8B4513"/><stop offset="50%" style="stop-color:#D2691E"/><stop offset="100%" style="stop-color:#8B4513"/></linearGradient>
+      <linearGradient id="archG" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#a07e1c"/><stop offset="50%" style="stop-color:#f2ca50"/><stop offset="100%" style="stop-color:#a07e1c"/></linearGradient>
+    </defs>
+    <rect x="60" y="100" width="40" height="800" rx="6" fill="url(#pillarG)" opacity="0.6"/>
+    <rect x="55" y="100" width="50" height="10" rx="3" fill="#f2ca50" opacity="0.5"/>
+    <rect x="55" y="890" width="50" height="10" rx="3" fill="#f2ca50" opacity="0.5"/>
+    <rect x="1340" y="100" width="40" height="800" rx="6" fill="url(#pillarG)" opacity="0.6"/>
+    <rect x="1335" y="100" width="50" height="10" rx="3" fill="#f2ca50" opacity="0.5"/>
+    <rect x="1335" y="890" width="50" height="10" rx="3" fill="#f2ca50" opacity="0.5"/>
+    <path d="M 100 100 Q 720 -80 1340 100" fill="none" stroke="url(#archG)" stroke-width="8" opacity="0.6"/>
+    <path d="M 100 110 Q 720 -70 1340 110" fill="none" stroke="#f2ca50" stroke-width="2" opacity="0.3"/>
+    <ellipse cx="720" cy="5" rx="36" ry="18" fill="#f2ca50" opacity="0.5"/>
+    <rect x="710" y="-15" width="20" height="22" rx="5" fill="#c9a227" opacity="0.5"/>
+    <circle cx="720" cy="-22" r="8" fill="#f2ca50" opacity="0.4"><animate attributeName="opacity" values="0.4;0.8;0.4" dur="2s" repeatCount="indefinite"/></circle>
+    <g opacity="0.3">
+      <ellipse cx="300" cy="60" rx="12" ry="28" fill="#5a8f3e" transform="rotate(-25 300 60)"><animateTransform attributeName="transform" type="rotate" values="-25 300 60;-10 300 60;-25 300 60" dur="3s" repeatCount="indefinite"/></ellipse>
+      <ellipse cx="500" cy="30" rx="12" ry="28" fill="#5a8f3e" transform="rotate(15 500 30)"><animateTransform attributeName="transform" type="rotate" values="15 500 30;5 500 30;15 500 30" dur="3.5s" repeatCount="indefinite"/></ellipse>
+      <ellipse cx="900" cy="30" rx="12" ry="28" fill="#5a8f3e" transform="rotate(-15 900 30)"><animateTransform attributeName="transform" type="rotate" values="-15 900 30;0 900 30;-15 900 30" dur="2.8s" repeatCount="indefinite"/></ellipse>
+      <ellipse cx="1100" cy="60" rx="12" ry="28" fill="#5a8f3e" transform="rotate(25 1100 60)"><animateTransform attributeName="transform" type="rotate" values="25 1100 60;10 1100 60;25 1100 60" dur="3.2s" repeatCount="indefinite"/></ellipse>
+    </g>
+  </svg>
+  <div class="relative z-10 text-center px-6 md:px-margin-desktop max-w-5xl">
+    <div class="mb-6 opacity-0 hero-anim-1"><span class="text-label-caps font-label-caps text-primary tracking-[0.4em] uppercase">Engagement Invitation</span></div>
+    <div class="text-4xl md:text-5xl mb-4 opacity-0 hero-anim-2"><span class="material-symbols-outlined text-primary text-5xl md:text-6xl" style="font-variation-settings:'FILL'1">temple_hindu</span></div>
+    <h1 class="text-film-title-xl-mobile md:text-film-title-xl font-film-title-xl text-primary leading-tight mb-4 gold-glow opacity-0 hero-anim-3">Paavan Kumar <span class="text-on-background font-light italic">&amp;</span> Mounika</h1>
+    <p class="text-body-lg font-body-lg text-on-surface-variant max-w-2xl mx-auto mb-8 opacity-0 hero-anim-4">With the blessings of our elders, we cordially invite you</p>
+    <div class="flex justify-center gap-4 md:gap-8 mb-8 opacity-0 hero-anim-5">
+      <div class="text-center"><div class="text-headline-md font-headline-md text-primary" id="heroDays">00</div><div class="text-label-caps text-outline uppercase">Days</div></div>
+      <div class="text-headline-md font-headline-md text-outline">:</div>
+      <div class="text-center"><div class="text-headline-md font-headline-md text-primary" id="heroHrs">00</div><div class="text-label-caps text-outline uppercase">Hrs</div></div>
+      <div class="text-headline-md font-headline-md text-outline">:</div>
+      <div class="text-center"><div class="text-headline-md font-headline-md text-primary" id="heroMin">00</div><div class="text-label-caps text-outline uppercase">Min</div></div>
+      <div class="text-headline-md font-headline-md text-outline">:</div>
+      <div class="text-center"><div class="text-headline-md font-headline-md text-primary" id="heroSec">00</div><div class="text-label-caps text-outline uppercase">Sec</div></div>
+    </div>
+    <div class="flex flex-col md:flex-row gap-4 justify-center opacity-0 hero-anim-6">
+      <button class="bg-primary text-on-primary px-10 py-4 text-label-caps font-label-caps tracking-widest shadow-[0_0_40px_rgba(242,202,80,0.2)] hover:shadow-[0_0_60px_rgba(242,202,80,0.4)] transition-all duration-500 gold-shimmer border-t border-white/20">RESERVE YOUR SEAT</button>
+    </div>
+    <div class="mt-16 grid grid-cols-1 md:grid-cols-3 gap-6 text-left opacity-0 hero-anim-7">
+      <div class="border-l border-primary/20 pl-6"><p class="text-label-caps text-primary/60 mb-1">DATE</p><p class="text-headline-md font-headline-md text-on-background text-xl md:text-2xl">Thursday<br/>9 July 2026</p></div>
+      <div class="border-l border-primary/20 pl-6"><p class="text-label-caps text-primary/60 mb-1">TIME</p><p class="text-headline-md font-headline-md text-on-background text-xl md:text-2xl">11:00 A.M.</p><p class="text-body-md text-on-surface-variant">Sumuhurtham</p></div>
+      <div class="border-l border-primary/20 pl-6"><p class="text-label-caps text-primary/60 mb-1">VENUE</p><p class="text-headline-md font-headline-md text-on-background text-xl md:text-2xl">Karuturi Function Hall</p><p class="text-body-md text-on-surface-variant">Devarapalli, East Godavari, AP</p></div>
+    </div>
+  </div>
+  <div class="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 text-center animate-bounce"><span class="text-label-caps text-primary/60">SCROLL</span><div class="text-primary mt-1"><span class="material-symbols-outlined">keyboard_double_arrow_down</span></div></div>
+</section>
+
+<!-- ========== RANGOLI ========== -->
+<section class="py-section-gap px-6 md:px-margin-desktop relative reveal-section" id="rangoli">
+  <div class="max-w-5xl mx-auto">
+    <div class="flex items-center gap-4 mb-2"><span class="w-12 h-px bg-primary"></span><span class="font-label-caps text-label-caps text-primary uppercase">Chapter I: The Welcome</span></div>
+    <h2 class="font-headline-lg text-headline-lg text-on-background mb-2">Traditional Kolam</h2>
+    <p class="text-body-md text-on-surface-variant mb-8">Sacred art welcoming prosperity &mdash; animated rangoli pattern</p>
+    <canvas id="rangoli-canvas"></canvas>
+  </div>
+</section>
+
+<!-- ========== RITUALS HORIZONTAL ========== -->
+<section class="py-section-gap reveal-section" id="rituals">
+  <div class="px-6 md:px-margin-desktop mb-12">
+    <div class="flex items-center gap-4 mb-2"><span class="w-12 h-px bg-primary"></span><span class="font-label-caps text-label-caps text-primary uppercase">Chapter II: The Sacred Ceremonies</span></div>
+    <h2 class="font-headline-lg text-headline-lg text-on-background">Wedding Rituals</h2>
+  </div>
+  <div class="flex overflow-x-auto gap-8 px-6 md:px-margin-desktop pb-12 custom-scrollbar snap-x">
+    <article class="ritual-card flex-none w-[85vw] md:w-[600px] snap-center bg-surface-container-low border-[0.5px] border-primary/20 relative group overflow-hidden">
+      <div class="h-72 overflow-hidden relative bg-surface-container"><div class="absolute inset-0 flex items-center justify-center"><span class="material-symbols-outlined text-primary text-8xl opacity-30" style="font-size:120px">water_drop</span></div><div class="absolute inset-0 bg-gradient-to-t from-surface-container-low to-transparent"></div><div class="absolute top-6 left-6 bg-primary/90 text-on-primary px-4 py-1 text-label-caps font-label-caps uppercase tracking-widest">The Auspicious Bath</div></div>
+      <div class="p-8"><div class="flex items-center gap-4 mb-4"><span class="material-symbols-outlined text-primary text-4xl">water_drop</span><h3 class="font-headline-md text-headline-md text-primary">Mangala Snanam</h3></div><p class="font-body-md text-body-md text-on-surface-variant mb-6 leading-relaxed">The dawn breaks with the sacred Mangala Snanam. Anointed with turmeric, oils, and vermilion, the couple undergoes a spiritual purification.</p><div class="flex items-center justify-between border-t border-outline-variant pt-6"><div><span class="font-label-caps text-label-caps text-outline uppercase">Time</span><span class="font-body-md text-body-md text-on-background block">04:30 AM</span></div><div class="text-right"><span class="font-label-caps text-label-caps text-outline uppercase">Venue</span><span class="font-body-md text-body-md text-on-background block">The Courtyard</span></div></div></div>
+    </article>
+    <article class="ritual-card flex-none w-[85vw] md:w-[600px] snap-center bg-surface-container-low border-[0.5px] border-primary/20 relative group overflow-hidden">
+      <div class="h-72 overflow-hidden relative bg-surface-container"><div class="absolute inset-0 flex items-center justify-center"><span class="material-symbols-outlined text-primary text-8xl opacity-30" style="font-size:120px">hiking</span></div><div class="absolute inset-0 bg-gradient-to-t from-surface-container-low to-transparent"></div><div class="absolute top-6 left-6 bg-secondary-container text-on-secondary-container px-4 py-1 text-label-caps font-label-caps uppercase tracking-widest">The Symbolic Pilgrimage</div></div>
+      <div class="p-8"><div class="flex items-center gap-4 mb-4"><span class="material-symbols-outlined text-primary text-4xl">hiking</span><h3 class="font-headline-md text-headline-md text-primary">Kashi Yatra</h3></div><p class="font-body-md text-body-md text-on-surface-variant mb-6 leading-relaxed">A playful yet profound test of resolve. The groom feigns a desire for ascetic life, stopped by the bride's father.</p><div class="flex items-center justify-between border-t border-outline-variant pt-6"><div><span class="font-label-caps text-label-caps text-outline uppercase">Time</span><span class="font-body-md text-body-md text-on-background block">07:15 AM</span></div><div class="text-right"><span class="font-label-caps text-label-caps text-outline uppercase">Venue</span><span class="font-body-md text-body-md text-on-background block">Temple Gates</span></div></div></div>
+    </article>
+    <article class="ritual-card flex-none w-[85vw] md:w-[600px] snap-center bg-surface-container-low border-[0.5px] border-primary/20 relative group overflow-hidden">
+      <div class="h-72 overflow-hidden relative bg-surface-container"><div class="absolute inset-0 flex items-center justify-center"><span class="material-symbols-outlined text-primary text-8xl opacity-30" style="font-size:120px">hub</span></div><div class="absolute inset-0 bg-gradient-to-t from-surface-container-low to-transparent"></div><div class="absolute top-6 left-6 bg-tertiary-container text-on-tertiary-container px-4 py-1 text-label-caps font-label-caps uppercase tracking-widest">Exchange of Garlands</div></div>
+      <div class="p-8"><div class="flex items-center gap-4 mb-4"><span class="material-symbols-outlined text-primary text-4xl">hub</span><h3 class="font-headline-md text-headline-md text-primary">Maalai Maatral</h3></div><p class="font-body-md text-body-md text-on-surface-variant mb-6 leading-relaxed">Three times the couple exchanges floral garlands, signifying mutual acceptance.</p><div class="flex items-center justify-between border-t border-outline-variant pt-6"><div><span class="font-label-caps text-label-caps text-outline uppercase">Time</span><span class="font-body-md text-body-md text-on-background block">09:00 AM</span></div><div class="text-right"><span class="font-label-caps text-label-caps text-outline uppercase">Venue</span><span class="font-body-md text-body-md text-on-background block">Main Mandapam</span></div></div></div>
+    </article>
+    <article class="ritual-card flex-none w-[85vw] md:w-[600px] snap-center bg-surface-container-low border-[0.5px] border-primary/20 relative group overflow-hidden">
+      <div class="h-72 overflow-hidden relative bg-surface-container"><div class="absolute inset-0 flex items-center justify-center"><span class="material-symbols-outlined text-primary text-8xl opacity-30" style="font-size:120px">chair</span></div><div class="absolute inset-0 bg-gradient-to-t from-surface-container-low to-transparent"></div><div class="absolute top-6 left-6 bg-primary-container text-on-primary-container px-4 py-1 text-label-caps font-label-caps uppercase tracking-widest">The Swing Ceremony</div></div>
+      <div class="p-8"><div class="flex items-center gap-4 mb-4"><span class="material-symbols-outlined text-primary text-4xl">chair</span><h3 class="font-headline-md text-headline-md text-primary">Oonjal</h3></div><p class="font-body-md text-body-md text-on-surface-variant mb-6 leading-relaxed">Seated on a swing, the couple represents life's steady rhythm.</p><div class="flex items-center justify-between border-t border-outline-variant pt-6"><div><span class="font-label-caps text-label-caps text-outline uppercase">Time</span><span class="font-body-md text-body-md text-on-background block">10:30 AM</span></div><div class="text-right"><span class="font-label-caps text-label-caps text-outline uppercase">Venue</span><span class="font-body-md text-body-md text-on-background block">Heritage Hall</span></div></div></div>
+    </article>
+  </div>
+</section>
+
+<!-- ========== 3D MANDAPAM ========== -->
+<section class="py-section-gap px-6 md:px-margin-desktop reveal-section" id="mandapam3d">
+  <div class="max-w-5xl mx-auto">
+    <div class="flex items-center gap-4 mb-2"><span class="w-12 h-px bg-primary"></span><span class="font-label-caps text-label-caps text-primary uppercase">3D Experience</span></div>
+    <h2 class="font-headline-lg text-headline-lg text-on-background mb-2">Virtual Mandapam</h2>
+    <p class="text-body-md text-on-surface-variant mb-8">Interactive 3D wedding pavilion &mdash; drag to explore</p>
+    <div class="relative rounded-xl overflow-hidden border border-primary/20"><canvas id="three-canvas"></canvas></div>
+  </div>
+</section>
+
+<!-- ========== LIVE STREAMING ========== -->
+<section class="py-section-gap px-6 md:px-margin-desktop bg-surface-container-lowest reveal-section" id="live">
+  <div class="max-w-5xl mx-auto">
+    <div class="flex items-center gap-4 mb-2"><span class="w-12 h-px bg-primary"></span><span class="font-label-caps text-label-caps text-primary uppercase">Live Broadcast</span></div>
+    <h2 class="font-headline-lg text-headline-lg text-on-background mb-2">Wedding Livestream</h2>
+    <p class="text-body-md text-on-surface-variant mb-6">Watch the ceremony live from anywhere in the world</p>
+    <div class="relative aspect-video rounded-xl overflow-hidden border border-primary/20 bg-surface-container flex items-center justify-center stream-badge">
+      <div class="text-center p-8">
+        <span class="material-symbols-outlined text-red-500 text-6xl block mb-4" style="font-size:64px">videocam</span>
+        <div class="flex items-center justify-center gap-3 mb-4">
+          <span class="w-3 h-3 rounded-full bg-red-500 animate-pulse inline-block"></span>
+          <span class="text-label-caps text-red-400 uppercase tracking-widest">Live Stream</span>
+        </div>
+        <p class="text-body-lg font-body-lg text-on-surface-variant mb-4">Ceremony will be streamed live on YouTube</p>
+        <div class="flex flex-wrap justify-center gap-4">
+          <input id="streamUrl" class="bg-surface-container-high border border-outline-variant px-4 py-3 text-body-md text-white w-72 max-w-full focus:border-primary focus:outline-none" placeholder="Paste YouTube Live URL here" value="https://www.youtube.com/watch?v=" />
+          <a id="streamLink" href="https://www.youtube.com/watch?v=" target="_blank" class="inline-flex items-center gap-2 px-6 py-3 bg-red-600 text-white text-label-caps font-label-caps uppercase tracking-widest hover:bg-red-700 transition-all"><span class="material-symbols-outlined">play_arrow</span>Watch Live</a>
+        </div>
+        <p class="text-body-md text-on-surface-variant/60 mt-4">Link will be active on the event day &mdash; 9 July 2026, 11:00 AM</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== FAMILY TREE ========== -->
+<section class="py-section-gap px-6 md:px-margin-desktop reveal-section" id="family">
+  <div class="max-w-5xl mx-auto">
+    <div class="flex items-center gap-4 mb-2"><span class="w-12 h-px bg-primary"></span><span class="font-label-caps text-label-caps text-primary uppercase">Our Roots</span></div>
+    <h2 class="font-headline-lg text-headline-lg text-on-background mb-2">Family Tree</h2>
+    <p class="text-body-md text-on-surface-variant mb-8">Generations of love &mdash; our family heritage</p>
+    <div class="relative overflow-x-auto py-8">
+      <svg class="w-full" viewBox="0 0 900 500" preserveAspectRatio="xMidYMid meet" id="familySvg">
+        <defs>
+          <linearGradient id="fgold" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f2ca50"/><stop offset="100%" stop-color="#c9a227"/></linearGradient>
+          <linearGradient id="fmaroon" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#6b1d2a"/><stop offset="100%" stop-color="#4a1320"/></linearGradient>
+        </defs>
+        <!-- Lines -->
+        <g stroke="rgba(242,202,80,0.3)" stroke-width="2" fill="none">
+          <line x1="450" y1="40" x2="450" y2="100"/>
+          <line x1="450" y1="100" x2="250" y2="180"/>
+          <line x1="450" y1="100" x2="650" y2="180"/>
+          <line x1="250" y1="180" x2="120" y2="280"/>
+          <line x1="250" y1="180" x2="380" y2="280"/>
+          <line x1="650" y1="180" x2="520" y2="280"/>
+          <line x1="650" y1="180" x2="780" y2="280"/>
+        </g>
+        <!-- Root - Couple -->
+        <g class="family-node cursor-pointer">
+          <rect x="340" y="5" width="220" height="35" rx="6" fill="url(#fgold)" opacity="0.9"/>
+          <text x="450" y="28" text-anchor="middle" fill="#3c2f00" font-size="14" font-weight="bold" font-family="Bodoni Moda">Paavan Kumar &amp; Mounika</text>
+          <animateTransform attributeName="transform" type="translate" values="0,0;0,-3;0,0" dur="4s" repeatCount="indefinite"/>
+        </g>
+        <!-- Parents -->
+        <g class="family-node cursor-pointer"><rect x="170" y="100" width="160" height="30" rx="5" fill="url(#fmaroon)"/><text x="250" y="120" text-anchor="middle" fill="#f2ca50" font-size="12" font-family="Bodoni Moda">Kumar's Parents</text></g>
+        <g class="family-node cursor-pointer"><rect x="570" y="100" width="160" height="30" rx="5" fill="url(#fmaroon)"/><text x="650" y="120" text-anchor="middle" fill="#f2ca50" font-size="12" font-family="Bodoni Moda">Mounika's Parents</text></g>
+        <!-- Grandparents -->
+        <g class="family-node cursor-pointer"><rect x="50" y="280" width="140" height="28" rx="4" fill="url(#fmaroon)" opacity="0.7"/><text x="120" y="298" text-anchor="middle" fill="#f2ca50" font-size="11" font-family="Bodoni Moda">Kumar's Grandparents</text></g>
+        <g class="family-node cursor-pointer"><rect x="310" y="280" width="140" height="28" rx="4" fill="url(#fmaroon)" opacity="0.7"/><text x="380" y="298" text-anchor="middle" fill="#f2ca50" font-size="11" font-family="Bodoni Moda">Kumar's Siblings</text></g>
+        <g class="family-node cursor-pointer"><rect x="450" y="280" width="140" height="28" rx="4" fill="url(#fmaroon)" opacity="0.7"/><text x="520" y="298" text-anchor="middle" fill="#f2ca50" font-size="11" font-family="Bodoni Moda">Mounika's Siblings</text></g>
+        <g class="family-node cursor-pointer"><rect x="710" y="280" width="140" height="28" rx="4" fill="url(#fmaroon)" opacity="0.7"/><text x="780" y="298" text-anchor="middle" fill="#f2ca50" font-size="11" font-family="Bodoni Moda">Mounika's Grandparents</text></g>
+        <!-- Decorative dots on nodes -->
+        <g>
+          <circle cx="450" cy="16" r="3" fill="#fff" opacity="0.3"><animate attributeName="opacity" values="0.3;0.8;0.3" dur="2s" repeatCount="indefinite"/></circle>
+          <circle cx="250" cy="108" r="2" fill="#f2ca50" opacity="0.4"><animate attributeName="opacity" values="0.4;0.7;0.4" dur="2.5s" repeatCount="indefinite"/></circle>
+          <circle cx="650" cy="108" r="2" fill="#f2ca50" opacity="0.4"><animate attributeName="opacity" values="0.4;0.7;0.4" dur="2.5s" repeatCount="indefinite"/></circle>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ========== ELEPHANT PROCESSION ========== -->
+<section class="py-section-gap px-6 md:px-margin-desktop reveal-section">
+  <div class="max-w-5xl mx-auto">
+    <div class="flex items-center gap-4 mb-2"><span class="w-12 h-px bg-primary"></span><span class="font-label-caps text-label-caps text-primary uppercase">Royal Procession</span></div>
+    <h2 class="font-headline-lg text-headline-lg text-on-background mb-2">Elephant Parade</h2>
+    <p class="text-body-md text-on-surface-variant mb-8">Symbol of royalty &mdash; animated walking elephants</p>
+    <canvas id="elephant-canvas"></canvas>
+  </div>
+</section>
+
+<!-- ========== MUHURTHAM / TIMELINE ========== -->
+<section class="py-section-gap px-6 md:px-margin-desktop overflow-hidden reveal-section" id="muhurtham">
+  <div class="max-w-4xl mx-auto">
+    <div class="flex items-center gap-4 mb-2"><span class="w-12 h-px bg-primary"></span><span class="font-label-caps text-label-caps text-primary uppercase">Chapter III: The Auspicious Union</span></div>
+    <h2 class="font-headline-lg text-headline-lg text-center mb-24 text-primary">Chronicles of Devotion</h2>
+    <div class="relative">
+      <div class="absolute left-1/2 -translate-x-1/2 h-full w-px bg-gradient-to-b from-primary via-secondary-container to-background"></div>
+      <div class="relative flex items-center justify-between mb-32 group"><div class="w-[45%] text-right pr-12 hidden md:block"><h4 class="font-headline-md text-headline-md text-on-background mb-2">Vratam</h4><p class="font-body-md text-body-md text-on-surface-variant">Invoking the ancestors and seeking blessings.</p></div><div class="z-10 bg-primary w-12 h-12 flex items-center justify-center rounded-full border-4 border-background group-hover:scale-125 transition-transform"><span class="material-symbols-outlined text-on-primary text-2xl">auto_awesome</span></div><div class="w-[45%] pl-12"><span class="font-label-caps text-label-caps text-primary">Phase I</span></div></div>
+      <div class="relative flex items-center justify-between mb-32 group"><div class="w-[45%] pr-12"><span class="font-label-caps text-label-caps text-secondary-fixed-dim block text-right md:text-left">Phase II</span></div><div class="z-10 bg-secondary-container w-12 h-12 flex items-center justify-center rounded-full border-4 border-background group-hover:scale-125 transition-transform"><span class="material-symbols-outlined text-white text-2xl">celebration</span></div><div class="w-[45%] pl-12 hidden md:block"><h4 class="font-headline-md text-headline-md text-on-background mb-2">Janavasam</h4><p class="font-body-md text-body-md text-on-surface-variant">Groom welcomed with music and dance.</p></div></div>
+      <div class="relative flex items-center justify-between mb-32 group"><div class="w-[45%] text-right pr-12 hidden md:block"><h4 class="font-headline-md text-headline-md text-on-background mb-2">Kannika Dhanam</h4><p class="font-body-md text-body-md text-on-surface-variant">The emotional giving away of the bride.</p></div><div class="z-10 bg-tertiary w-12 h-12 flex items-center justify-center rounded-full border-4 border-background group-hover:scale-125 transition-transform"><span class="material-symbols-outlined text-on-tertiary text-2xl">favorite</span></div><div class="w-[45%] pl-12"><span class="font-label-caps text-label-caps text-tertiary">Phase III</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== VENUE ========== -->
+<section class="py-section-gap px-6 md:px-margin-desktop bg-surface-container-lowest reveal-section">
+  <div class="max-w-5xl mx-auto grid md:grid-cols-2 gap-12 items-center">
+    <div class="space-y-6">
+      <span class="font-label-caps text-label-caps text-primary uppercase tracking-widest">The Venue</span>
+      <h2 class="font-headline-lg text-headline-lg text-primary">Karuturi Function Hall</h2>
+      <p class="text-body-lg text-on-surface-variant leading-relaxed">Devarapalli, East Godavari District, Andhra Pradesh</p>
+      <div class="space-y-4 pt-4">
+        <div class="flex items-start gap-4"><div class="w-10 h-10 rounded-full border border-primary/30 flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-primary text-xl">flight</span></div><div><h4 class="text-body-md font-bold text-on-background">Nearest Airport</h4><p class="text-body-md text-on-surface-variant">Rajahmundry Airport (RJA) - 55km</p></div></div>
+        <div class="flex items-start gap-4"><div class="w-10 h-10 rounded-full border border-primary/30 flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-primary text-xl">train</span></div><div><h4 class="text-body-md font-bold text-on-background">Railway Station</h4><p class="text-body-md text-on-surface-variant">Samalkot Junction (SLO) - 12km</p></div></div>
+      </div>
+      <a href="https://maps.app.goo.gl/KDDBzPZvUNRChwi79?g_st=ac" target="_blank" class="inline-flex items-center gap-2 text-primary font-label-caps text-label-caps uppercase tracking-widest group">Open in Google Maps <span class="material-symbols-outlined group-hover:translate-x-2 transition-transform">arrow_right_alt</span></a>
+    </div>
+    <div class="relative overflow-hidden rounded-sm shadow-2xl border border-primary/10">
+      <iframe src="https://www.google.com/maps?q=Karuturi+Function+Hall+Devarapalli+East+Godavari+Andhra+Pradesh&output=embed" width="100%" height="400" style="border:0;filter:invert(90%) hue-rotate(180deg)" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- ========== GUEST BOOK ========== -->
+<section class="py-section-gap px-6 md:px-margin-desktop reveal-section" id="guestbook">
+  <div class="max-w-4xl mx-auto">
+    <div class="flex items-center gap-4 mb-2"><span class="w-12 h-px bg-primary"></span><span class="font-label-caps text-label-caps text-primary uppercase">Memories</span></div>
+    <h2 class="font-headline-lg text-headline-lg text-on-background mb-2">Virtual Guest Book</h2>
+    <p class="text-body-md text-on-surface-variant mb-8">Leave your blessings and memories for the couple</p>
+    <div class="grid md:grid-cols-2 gap-8">
+      <div class="bg-surface-container-low border border-primary/10 p-6">
+        <h3 class="font-headline-md text-headline-md text-primary mb-4">Write a Message</h3>
+        <div class="space-y-4" id="guestBookForm">
+          <input id="gbName" class="w-full bg-transparent border border-outline-variant px-4 py-3 text-body-md text-white focus:border-primary focus:outline-none" placeholder="Your Name" />
+          <textarea id="gbMsg" class="w-full bg-transparent border border-outline-variant px-4 py-3 text-body-md text-white focus:border-primary focus:outline-none resize-none" placeholder="Your message..." rows="3"></textarea>
+          <button id="gbSubmit" class="w-full py-3 bg-primary text-on-primary text-label-caps font-label-caps uppercase tracking-widest hover:brightness-110 transition-all">Post Message</button>
+        </div>
+        <p id="gbStatus" class="text-body-md text-on-surface-variant mt-2 text-center"></p>
+      </div>
+      <div class="bg-surface-container-low border border-primary/10 p-6 max-h-96 overflow-y-auto custom-scrollbar" id="gbMessages">
+        <h3 class="font-headline-md text-headline-md text-primary mb-4">Messages</h3>
+        <div id="gbList"><p class="text-body-md text-on-surface-variant/60 italic">No messages yet. Be the first to bless the couple!</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== QR SECTION ========== -->
+<section class="py-section-gap px-6 md:px-margin-desktop bg-surface-container-lowest reveal-section text-center">
+  <div class="max-w-lg mx-auto">
+    <span class="material-symbols-outlined text-primary text-5xl mb-4" style="font-variation-settings:'FILL'1">qr_code_scanner</span>
+    <h2 class="text-headline-lg font-headline-lg text-on-background mb-2">Digital Invitation</h2>
+    <p class="text-body-md text-on-surface-variant mb-6">Share this invitation with family &amp; friends</p>
+    <div class="flex justify-center gap-4 flex-wrap">
+      <button id="showQrBtn" class="px-8 py-3 border border-primary/40 text-primary text-label-caps font-label-caps uppercase tracking-widest hover:bg-primary/10 transition-all">Show QR Code</button>
+      <button id="copyLinkBtn" class="px-8 py-3 bg-primary text-on-primary text-label-caps font-label-caps uppercase tracking-widest hover:brightness-110 transition-all">Copy Link</button>
+    </div>
+  </div>
+</section>
+
+<!-- ========== RSVP with Confetti ========== -->
+<section class="py-section-gap relative overflow-hidden reveal-section" id="rsvp">
+  <div class="absolute inset-0 pointer-events-none"><div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-primary/5 rounded-full blur-[120px]"></div></div>
+  <div class="relative z-10 max-w-3xl mx-auto px-6 md:px-8">
+    <div class="bg-surface-container-lowest/60 backdrop-blur-xl border border-primary/10 p-12 md:p-16 shadow-2xl">
+      <div class="text-center mb-12">
+        <span class="material-symbols-outlined text-primary text-5xl mb-4" style="font-variation-settings:'FILL'1">mail</span>
+        <h2 class="text-headline-lg font-headline-lg text-on-background mt-4" data-i18n="rsvpTitle">Confirm Your Presence</h2>
+        <p class="text-on-surface-variant mt-4 font-body-lg" data-i18n="rsvpDesc">Your response will be confirmed via WhatsApp with confetti celebration!</p>
+      </div>
+      <div class="flex items-center justify-center gap-2 mb-8"><span class="material-symbols-outlined text-[#25D366] text-2xl" style="font-variation-settings:'FILL'1">chat</span><span class="text-body-md text-on-surface-variant">RSVP via WhatsApp to <strong class="text-primary">+91 998514887</strong></span></div>
+      <form id="rsvpForm" class="space-y-10">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+          <div class="relative"><label class="text-label-caps font-label-caps text-primary uppercase block mb-2 tracking-widest" data-i18n="fullName">Full Name</label><input id="guestName" class="w-full bg-transparent border-0 border-b-2 border-outline-variant py-3 text-body-lg font-body-lg text-white transition-all placeholder:text-on-surface-variant/30 focus:border-primary focus:outline-none" placeholder="YOUR NAME" type="text" required/></div>
+          <div class="relative"><label class="text-label-caps font-label-caps text-primary uppercase block mb-2 tracking-widest" data-i18n="numGuests">Number of Guests</label><div class="flex items-center gap-4"><button class="w-10 h-10 border border-outline-variant flex items-center justify-center hover:bg-primary/10 hover:border-primary transition-all" type="button" id="guestMinus"><span class="material-symbols-outlined text-sm">remove</span></button><span class="text-headline-md font-headline-md w-12 text-center" id="guestCount">01</span><button class="w-10 h-10 border border-outline-variant flex items-center justify-center hover:bg-primary/10 hover:border-primary transition-all" type="button" id="guestPlus"><span class="material-symbols-outlined text-sm">add</span></button></div></div>
+        </div>
+        <div><label class="text-label-caps font-label-caps text-primary uppercase block mb-4 tracking-widest" data-i18n="dietPref">Dietary Preferences</label><div class="grid grid-cols-2 md:grid-cols-4 gap-3" id="dietBtns"><button class="diet-btn py-3 border border-outline-variant text-label-caps font-label-caps uppercase tracking-widest hover:border-primary hover:text-primary transition-all" type="button" data-diet="Pure Veg">Pure Veg</button><button class="diet-btn py-3 border border-outline-variant text-label-caps font-label-caps uppercase tracking-widest hover:border-primary hover:text-primary transition-all" type="button" data-diet="Vegan">Vegan</button><button class="diet-btn py-3 border border-outline-variant text-label-caps font-label-caps uppercase tracking-widest hover:border-primary hover:text-primary transition-all" type="button" data-diet="Nut Free">Nut Free</button><button class="diet-btn py-3 border border-outline-variant text-label-caps font-label-caps uppercase tracking-widest hover:border-primary hover:text-primary transition-all" type="button" data-diet="No Onion/Garlic">No Onion/Garlic</button></div></div>
+        <div class="relative"><label class="text-label-caps font-label-caps text-primary uppercase block mb-2 tracking-widest" data-i18n="yourNote">A Note for the Couple</label><textarea id="guestNote" class="w-full bg-transparent border-0 border-b-2 border-outline-variant py-3 text-body-lg font-body-lg text-white transition-all placeholder:text-on-surface-variant/30 focus:border-primary focus:outline-none resize-none" placeholder="YOUR WELL WISHES..." rows="2"></textarea></div>
+        <div class="flex justify-center pt-4">
+          <button class="group relative px-12 py-5 bg-primary text-on-primary overflow-hidden transition-all gold-shimmer" type="submit"><div class="absolute inset-0 bg-white/20 transform -translate-x-full group-hover:translate-x-full transition-transform duration-700"></div><span class="relative text-label-caps font-label-caps uppercase tracking-[0.2em] font-bold" data-i18n="submitBtn">Send via WhatsApp &amp; Celebrate!</span></button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ========== FOOTER ========== -->
+<footer class="bg-surface-container-lowest w-full py-section-gap flex flex-col items-center gap-6 px-6 md:px-margin-desktop">
+  <div class="text-headline-md font-headline-md text-primary tracking-widest">VIVAHAM</div>
+  <div class="flex flex-wrap justify-center gap-8"><a class="text-on-surface-variant font-label-caps text-label-caps uppercase tracking-widest hover:text-primary transition-all" href="#">Registry</a><a class="text-on-surface-variant font-label-caps text-label-caps uppercase tracking-widest hover:text-primary transition-all" href="#">Travel Info</a><a class="text-on-surface-variant font-label-caps text-label-caps uppercase tracking-widest hover:text-primary transition-all" href="#">FAQ</a><a class="text-on-surface-variant font-label-caps text-label-caps uppercase tracking-widest hover:text-primary transition-all" href="#">Social</a></div>
+  <div class="w-full max-w-md h-px bg-gradient-to-r from-transparent via-outline-variant to-transparent"></div>
+  <p class="text-body-md text-on-surface-variant text-center opacity-60">Paavan Kumar &amp; Mounika &middot; Engagement &middot; 9 July 2026</p>
+  <p class="text-body-md text-on-surface-variant/40">Made with <span class="heartbeat inline-block">&#10084;</span></p>
+</footer>
+
+<script>
+function safe(fn) { try { fn(); } catch(e) { console.warn(e); } }
+
+// ===== SIDE DEEPAMS =====
+safe((function(){['leftDeepams','rightDeepams'].forEach(id=>{const c=document.getElementById(id);for(let i=0;i<10;i++){const d=document.createElement('div');d.className='decor-lamp';d.innerHTML='<div class="flame"></div><div class="lamp-body"></div>';d.style.animationDelay=(i*0.5)+'s';c.appendChild(d)}})})())
+
+// ===== FLOATING ORNAMENTS =====
+safe((function(){const items=['&#x1F418;','&#x2728;','&#x1F33C;','&#x1F341;','&#x1F4FF;','&#x1F549;','&#x2665;','&#x2637;','&#x1F33A;','&#x2726;'];const c=document.getElementById('floatEls');for(let i=0;i<18;i++){const e=document.createElement('div');e.className='floating-ornament';e.innerHTML=items[i%items.length];e.style.left=(4+Math.random()*92)+'%';e.style.top=(4+Math.random()*92)+'%';e.style.animationDuration=(6+Math.random()*8)+'s';e.style.animationDelay=(Math.random()*6)+'s';e.style.fontSize=(16+Math.random()*18)+'px';c.appendChild(e)}})())
+
+// ===== PETALS =====
+safe((function(){const p=document.getElementById('petalLayer');const e=['&#x1F33C;','&#x1F341;','&#x1F339;','&#x1F33A;','&#x2726;','&#x1F490;'];function c(){const d=document.createElement('div');d.className='petal';d.innerHTML=e[Math.floor(Math.random()*e.length)];d.style.left=Math.random()*100+'%';d.style.fontSize=(12+Math.random()*16)+'px';d.style.animationDuration=(7+Math.random()*7)+'s';d.style.animationDelay=(Math.random()*4)+'s';p.appendChild(d);setTimeout(()=>d.remove(),15000)}setInterval(c,500);for(let i=0;i<6;i++)setTimeout(c,i*200)})())
+
+// ===== BACKGROUND CANVAS =====
+safe((function(){const c=document.getElementById('canvas-bg'),x=c.getContext('2d');let W,H;function r(){W=c.width=innerWidth;H=c.height=innerHeight}r();addEventListener('resize',r);class P{constructor(){this.reset()}reset(){this.x=Math.random()*W;this.y=Math.random()*H;this.size=Math.random()*3+1;this.sy=Math.random()*0.25+0.08;this.sx=(Math.random()-0.5)*0.15;this.o=Math.random()*0.25+0.05;this.rot=Math.random()*6.28;this.rs=(Math.random()-0.5)*0.02;this.cl=['rgba(242,202,80,','rgba(107,29,42,','rgba(255,153,51,'][Math.floor(Math.random()*3)]}update(){this.y+=this.sy;this.x+=this.sx;this.rot+=this.rs;if(this.y>H+10){this.reset();this.y=-10}if(this.x<-10||this.x>W+10)this.reset()}draw(){x.save();x.translate(this.x,this.y);x.rotate(this.rot);x.globalAlpha=this.o;x.fillStyle=this.cl+this.o+')';x.beginPath();x.arc(0,0,this.size,0,6.28);x.fill();x.restore()}}const ps=[];for(let i=0;i<50;i++)ps.push(new P);let ka=0;function a(){x.clearRect(0,0,W,H);ps.forEach(p=>{p.update();p.draw()});const cx=W/2,cy=H/2,br=Math.min(W,H)*0.4;for(let r=0;r<3;r++){const rad=br-r*30;x.beginPath();x.arc(cx,cy,rad,0,6.28);x.strokeStyle=`rgba(242,202,80,${0.03-r*0.008})`;x.lineWidth=1;x.stroke();const nd=20+r*8;for(let i=0;i<nd;i++){const ang=i/nd*6.28+ka*(r-1)*0.1;x.beginPath();x.arc(cx+Math.cos(ang)*rad,cy+Math.sin(ang)*rad,1.5-r*0.3,0,6.28);x.fillStyle=`rgba(242,202,80,${0.04-r*0.01})`;x.fill()}}ka+=0.002;requestAnimationFrame(a)}a()})())
+
+// ===== RANGOLI =====
+safe((function(){const c=document.getElementById('rangoli-canvas'),x=c.getContext('2d');function r(){const rect=c.parentElement.getBoundingClientRect();c.width=Math.min(rect.width-20,800);c.height=260}r();addEventListener('resize',r);let t=0;const cols=[['rgba(242,202,80,','rgba(200,170,0,'],['rgba(255,50,50,','rgba(200,30,30,'],['rgba(0,150,50,','rgba(0,120,40,'],['rgba(255,153,51,','rgba(220,120,20,']];function a(){const cw=c.width,ch=c.height,cx=cw/2,cy=ch/2,rad=Math.min(cw,ch)*0.35;x.clearRect(0,0,cw,ch);for(let l=0;l<5;l++){const r=rad*(1-l*0.18),n=10+l*4,rot=t*0.15*(l%2===0?1:-1),cs=cols[l%4];for(let i=0;i<n;i++){const a1=i/n*6.28+rot,a2=(i+0.5)/n*6.28+rot,ripple=Math.sin(t*0.4+i*0.3)*4;x.beginPath();x.moveTo(cx+Math.cos(a1)*(r+ripple),cy+Math.sin(a1)*(r+ripple));x.quadraticCurveTo(cx+Math.cos(a2)*(r*0.65+ripple),cy+Math.sin(a2)*(r*0.65+ripple),cx+Math.cos(a1)*(r*0.45),cy+Math.sin(a1)*(r*0.45));x.lineWidth=2.5-l*0.4;x.strokeStyle=cs[0]+(0.6-l*0.08)+')';x.stroke()}for(let i=0;i<n*2;i++){const a=i/(n*2)*6.28+rot,dr=r+Math.sin(t*0.25+i)*2;x.beginPath();x.arc(cx+Math.cos(a)*dr,cy+Math.sin(a)*dr,1.8-l*0.2,0,6.28);x.fillStyle=cs[0]+(0.4-l*0.05)+')';x.fill()}}const g=Math.sin(t*0.7)*3,gr=x.createRadialGradient(cx,cy,0,cx,cy,10+g);gr.addColorStop(0,'rgba(242,202,80,0.9)');gr.addColorStop(0.5,'rgba(255,153,51,0.5)');gr.addColorStop(1,'rgba(255,50,50,0)');x.beginPath();x.arc(cx,cy,10+g,0,6.28);x.fillStyle=gr;x.fill();t+=0.02;requestAnimationFrame(a)}a()})())
+
+// ===== ELEPHANTS =====
+safe((function(){const c=document.getElementById('elephant-canvas'),x=c.getContext('2d');function r(){const rect=c.parentElement.getBoundingClientRect();c.width=Math.min(rect.width-20,900);c.height=200}r();addEventListener('resize',r);class E{constructor(cw){this.x=cw+80;this.y=100;this.sp=0.25+Math.random()*0.15;this.s=0.5+Math.random()*0.3;this.ph=Math.random()*6.28;this.o=0.5+Math.random()*0.25;this.cw=cw}update(){this.x-=this.sp;this.ph+=0.03;if(this.x<-150)this.x=this.cw+150+Math.random()*150}draw(){const x=this.x,y=this.y,s=this.s,l1=Math.sin(this.ph)*6*s,l2=Math.sin(this.ph+3.14)*6*s,tr=Math.sin(this.ph*1.5)*2*s,ea=Math.sin(this.ph*0.7)*1.5*s;x.save();x.globalAlpha=this.o*0.6;x.beginPath();x.ellipse(x+8*s,y+55*s,45*s,8*s,0,0,6.28);x.fillStyle='rgba(0,0,0,0.08)';x.fill();x.fillStyle='#5a5a5a';x.fillRect(x-20*s,y-5*s+l2,11*s,35*s);x.fillRect(x+12*s,y-5*s+l1,11*s,35*s);x.beginPath();x.ellipse(x,y-4*s,34*s,24*s,0,0,6.28);x.fill();x.fillRect(x-16*s,y+l1,11*s,35*s);x.fillRect(x+16*s,y+l2,11*s,35*s);x.beginPath();x.ellipse(x+30*s,y-10*s,18*s,20*s,0.2,0,6.28);x.fill();x.fillStyle='#6a6a6a';x.beginPath();x.ellipse(x+24*s,y-6*s+ea,11*s,13*s,-0.3,0,6.28);x.fill();x.beginPath();x.moveTo(x+42*s,y-4*s);x.quadraticCurveTo(x+50*s+tr,y+8*s,x+44*s+tr*0.5,y+30*s);x.lineWidth=7*s;x.strokeStyle='#5a5a5a';x.stroke();x.beginPath();x.arc(x+36*s,y-14*s,2.5*s,0,6.28);x.fillStyle='#222';x.fill();x.beginPath();x.arc(x+36*s,y-15*s,1.2*s,0,6.28);x.fillStyle='white';x.fill();x.beginPath();x.moveTo(x+40*s,y-1*s);x.lineTo(x+46*s,y+4*s);x.lineTo(x+40*s,y+1*s);x.fillStyle='#f5f0e0';x.fill();x.fillStyle='rgba(242,202,80,0.5)';x.beginPath();x.arc(x+30*s,y-24*s,4*s,0,6.28);x.fill();x.fillStyle='rgba(242,202,80,0.7)';x.beginPath();x.arc(x+30*s,y-24*s,2*s,0,6.28);x.fill();x.restore()}}const es=[];function init(){const cw=c.width;[cw*0.8,cw*1.2,cw*0.05].forEach(px=>{const e=new E(cw);e.x=px;e.s=0.4+Math.random()*0.2;e.y=90-Math.random()*8;es.push(e)})}init();function a(){const cw=c.width,ch=c.height;x.clearRect(0,0,cw,ch);const g=x.createLinearGradient(0,ch-20,0,ch);g.addColorStop(0,'rgba(242,202,80,0.03)');g.addColorStop(1,'rgba(242,202,80,0.08)');x.fillStyle=g;x.fillRect(0,ch-20,cw,20);es.forEach(e=>{e.cw=cw;e.update();e.draw()});requestAnimationFrame(a)}a()})())
+
+// ===== 3D MANDAPAM (THREE.JS) =====
+(function(){
+  try {
+    if (typeof THREE === 'undefined') { throw new Error('THREE not loaded'); }
+    const canvas = document.getElementById('three-canvas');
+    const parent = canvas.parentElement;
+    const rect = parent.getBoundingClientRect();
+    canvas.width = Math.max(rect.width, 100);
+    canvas.height = 500;
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x131313);
+
+    const camera = new THREE.PerspectiveCamera(45, canvas.width / canvas.height, 0.1, 1000);
+    camera.position.set(6, 4, 8);
+    camera.lookAt(0, 0, 0);
+
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+    renderer.setSize(canvas.width, canvas.height);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.shadowMap.enabled = true;
+
+    const ambient = new THREE.AmbientLight(0x444444, 0.5);
+    scene.add(ambient);
+    const dirLight = new THREE.DirectionalLight(0xf2ca50, 1.2);
+    dirLight.position.set(5, 10, 7);
+    dirLight.castShadow = true;
+    scene.add(dirLight);
+    const rimLight = new THREE.DirectionalLight(0xf2ca50, 0.6);
+    rimLight.position.set(-5, 3, -5);
+    scene.add(rimLight);
+    const pointLight = new THREE.PointLight(0xf2ca50, 0.5, 15);
+    pointLight.position.set(0, 3, 0);
+    scene.add(pointLight);
+
+    const plat = new THREE.Mesh(new THREE.CylinderGeometry(3.5, 3.8, 0.4, 32), new THREE.MeshStandardMaterial({ color: 0x8B7355, metalness: 0.2, roughness: 0.8 }));
+    plat.position.y = -0.2; plat.receiveShadow = true; scene.add(plat);
+
+    const ring = new THREE.Mesh(new THREE.RingGeometry(3.2, 3.6, 48), new THREE.MeshBasicMaterial({ color: 0xf2ca50, side: THREE.DoubleSide, transparent: true, opacity: 0.1 }));
+    ring.rotation.x = -Math.PI / 2; ring.position.y = 0.01; scene.add(ring);
+
+    const pillarMat = new THREE.MeshStandardMaterial({ color: 0x8B4513, metalness: 0.3, roughness: 0.7 });
+    [[-2.2,0,-2.2],[2.2,0,-2.2],[-2.2,0,2.2],[2.2,0,2.2]].forEach(p => {
+      const pillar = new THREE.Mesh(new THREE.CylinderGeometry(0.2,0.25,2,12), pillarMat);
+      pillar.position.set(p[0],1,p[2]); pillar.castShadow = true; scene.add(pillar);
+      const base = new THREE.Mesh(new THREE.CylinderGeometry(0.3,0.35,0.1,12), new THREE.MeshStandardMaterial({ color:0xc9a227, metalness:0.6, roughness:0.3 }));
+      base.position.set(p[0],0.05,p[2]); scene.add(base);
+    });
+
+    const archMat = new THREE.MeshStandardMaterial({ color:0xc9a227, metalness:0.5, roughness:0.4 });
+    [[-2.2,2.2,0],[0,-2.2,2.2]].forEach(([x,z]) => {
+      const beam = new THREE.Mesh(new THREE.BoxGeometry(4.4,0.08,0.08), archMat);
+      beam.position.set(x,2.1,z); scene.add(beam);
+    });
+
+    function makeArch(sx, sz) {
+      const pts = []; for (let i=0;i<=16;i++) { const t=i/16,a=t*Math.PI; pts.push(new THREE.Vector3(Math.cos(a)*2.4*sx,Math.sin(a)*1.5+2.1,Math.sin(a)*0.3*sz)); }
+      scene.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),32,0.06,8,false), archMat));
+    }
+    makeArch(1,1); makeArch(0,0);
+
+    const dome = new THREE.Mesh(new THREE.SphereGeometry(0.6,16,16,0,6.28,0,1.2), new THREE.MeshStandardMaterial({ color:0xf2ca50, metalness:0.7, roughness:0.2 }));
+    dome.position.y=2.6; scene.add(dome);
+    const spire = new THREE.Mesh(new THREE.ConeGeometry(0.15,0.4,8), new THREE.MeshStandardMaterial({ color:0xf2ca50, metalness:0.8, roughness:0.2 }));
+    spire.position.y=3.1; scene.add(spire);
+
+    const leafMat=new THREE.MeshStandardMaterial({ color:0x5a8f3e, transparent:true, opacity:0.6 });
+    for(let i=0;i<12;i++){const a=i/12*6.28;const l=new THREE.Mesh(new THREE.SphereGeometry(0.08,6,6),leafMat);l.position.set(Math.cos(a)*2.3,1.5+Math.sin(a)*0.8,Math.sin(a)*0.5);scene.add(l)}
+
+    const pPos=new Float32Array(600);for(let i=0;i<600;i++)pPos[i]=(Math.random()-0.5)*10;
+    const pGeo=new THREE.BufferGeometry();pGeo.setAttribute('position',new THREE.BufferAttribute(pPos,3));
+    const particles=new THREE.Points(pGeo,new THREE.PointsMaterial({ color:0xf2ca50, size:0.03, transparent:true, opacity:0.4 }));
+    particles.position.y=1; scene.add(particles);
+
+    let angle=0;
+    function animate(){angle+=0.005;dome.rotation.y=angle*0.5;spire.rotation.y=angle*0.5;ring.rotation.z=angle*0.3;particles.rotation.y=angle*0.1;pointLight.position.x=Math.sin(angle*0.5)*2;pointLight.position.z=Math.cos(angle*0.5)*2;renderer.render(scene,camera);requestAnimationFrame(animate)}
+    animate();
+
+    function resize(){const r=parent.getBoundingClientRect(),w=r.width;if(w>50&&w!==canvas.width){canvas.width=w;camera.aspect=w/500;camera.updateProjectionMatrix();renderer.setSize(w,500)}}
+    window.addEventListener('resize',resize);
+
+    let isDragging=false,prevX=0,prevY=0;
+    canvas.addEventListener('mousedown',e=>{isDragging=true;prevX=e.clientX;prevY=e.clientY});
+    window.addEventListener('mouseup',()=>isDragging=false);
+    window.addEventListener('mousemove',e=>{if(!isDragging)return;const dx=e.clientX-prevX,dy=e.clientY-prevY,radius=camera.position.length(),theta=Math.atan2(camera.position.x,camera.position.z)+dx*0.005,phi=Math.max(0.5,Math.min(2.5,Math.acos(camera.position.y/radius)+dy*0.005));camera.position.x=radius*Math.sin(phi)*Math.sin(theta);camera.position.z=radius*Math.sin(phi)*Math.cos(theta);camera.position.y=radius*Math.cos(phi);camera.lookAt(0,0,0);prevX=e.clientX;prevY=e.clientY});
+  } catch(e) {
+    console.warn('3D Mandapam unavailable:', e.message);
+    const c=document.getElementById('three-canvas');if(c){c.style.display='none';const p=c.parentElement;if(p){const f=document.createElement('div');f.className='flex flex-col items-center justify-center py-16 text-primary';f.innerHTML='<span class="material-symbols-outlined text-7xl mb-4" style="font-size:72px">temple_hindu</span><p class="text-headline-md font-headline-md mb-2">3D Mandapam</p><p class="text-body-md text-on-surface-variant">Interact with the mandapam — Three.js unavailable in this browser.</p><p class="text-body-md text-on-surface-variant/60 mt-2">Open in a modern browser for the full 3D experience.</p>';p.appendChild(f)}}
+  }
+})();
+
+// ===== CONFETTI =====
+(function(){
+  const canvas = document.getElementById('confetti-canvas');
+  const ctx = canvas.getContext('2d');
+  let W, H, particles = [];
+  function resize() { W = canvas.width = innerWidth; H = canvas.height = innerHeight; }
+  resize(); addEventListener('resize', resize);
+
+  const colors = ['#f2ca50', '#ffc637', '#ff6b6b', '#ff9f95', '#ffb4ac', '#e2aa00', '#fabd00', '#ffffff'];
+
+  class Confetti {
+    constructor() {
+      this.reset();
+    }
+    reset() {
+      this.x = Math.random() * W;
+      this.y = -10;
+      this.w = Math.random() * 8 + 4;
+      this.h = Math.random() * 6 + 3;
+      this.color = colors[Math.floor(Math.random() * colors.length)];
+      this.vx = (Math.random() - 0.5) * 3;
+      this.vy = Math.random() * 3 + 2;
+      this.rot = Math.random() * 6.28;
+      this.rotSpeed = (Math.random() - 0.5) * 0.2;
+      this.gravity = 0.05;
+      this.drag = 0.98;
+      this.opacity = 1;
+      this.life = 1;
+      this.decay = 0.001 + Math.random() * 0.002;
+    }
+    update() {
+      this.vy += this.gravity;
+      this.vx *= this.drag;
+      this.x += this.vx;
+      this.y += this.vy;
+      this.rot += this.rotSpeed;
+      this.life -= this.decay;
+      this.opacity = Math.max(0, this.life);
+    }
+    draw() {
+      ctx.save();
+      ctx.translate(this.x, this.y);
+      ctx.rotate(this.rot);
+      ctx.globalAlpha = this.opacity;
+      ctx.fillStyle = this.color;
+      ctx.fillRect(-this.w / 2, -this.h / 2, this.w, this.h);
+      ctx.restore();
+    }
+  }
+
+  function burst(count = 150) {
+    for (let i = 0; i < count; i++) {
+      const p = new Confetti();
+      p.y = H * 0.3 + Math.random() * H * 0.2;
+      p.vx = (Math.random() - 0.5) * 8;
+      p.vy = -Math.random() * 8 - 3;
+      particles.push(p);
+    }
+  }
+
+  function animate() {
+    ctx.clearRect(0, 0, W, H);
+    particles = particles.filter(p => p.life > 0 && p.y < H + 20);
+    particles.forEach(p => { p.update(); p.draw(); });
+    requestAnimationFrame(animate);
+  }
+  animate();
+
+  // Expose burst globally
+  window.confettiBurst = burst;
+})();
+
+// ===== NADASWARAM AUDIO (Web Audio Synthesis) =====
+(function(){
+  let ctx, isPlaying = false;
+  let timeoutId = null;
+  const btn = document.getElementById('soundToggle');
+  btn.addEventListener('click', () => {
+    if (!ctx) {
+      ctx = new (window.AudioContext || window.webkitAudioContext)();
+    }
+    if (isPlaying) {
+      if (timeoutId) clearTimeout(timeoutId);
+      ctx.suspend();
+      btn.innerHTML = '<span class="material-symbols-outlined">music_off</span>';
+    } else {
+      ctx.resume();
+      btn.innerHTML = '<span class="material-symbols-outlined">music_note</span>';
+      playNadaswaram();
+    }
+    isPlaying = !isPlaying;
+  });
+
+  function playNadaswaram() {
+    if (!ctx || ctx.state === 'suspended') return;
+    const now = ctx.currentTime;
+    // Nadaswaram-like sound: rich overtones, slightly detuned double reed
+    const notes = [220, 247, 261, 293, 330, 349, 392, 440, 493, 523];
+    const note = notes[Math.floor(Math.random() * notes.length)];
+
+    // Two slightly detuned oscillators for rich reed-like timbre
+    [0, 0.3].forEach(detune => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.type = 'sawtooth';
+      osc.frequency.value = note + detune;
+      // Add harmonics
+      const osc2 = ctx.createOscillator();
+      const gain2 = ctx.createGain();
+      osc2.connect(gain2);
+      gain2.connect(ctx.destination);
+      osc2.type = 'triangle';
+      osc2.frequency.value = note * 2 + detune * 2;
+      gain2.gain.setValueAtTime(0.02, now);
+      gain2.gain.exponentialRampToValueAtTime(0.001, now + 2.5);
+      osc2.start(now); osc2.stop(now + 2.5);
+
+      // Amplitude envelope - nadaswaram style attack
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.linearRampToValueAtTime(0.06, now + 0.05);
+      gain.gain.setValueAtTime(0.06, now + 0.3);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 2.5);
+      osc.start(now); osc.stop(now + 2.5);
+    });
+
+    // Add a drone (sruti) - continuous base note
+    if (Math.random() > 0.7) {
+      const drone = ctx.createOscillator();
+      const dGain = ctx.createGain();
+      drone.connect(dGain);
+      dGain.connect(ctx.destination);
+      drone.type = 'sine';
+      drone.frequency.value = note / 2;
+      dGain.gain.setValueAtTime(0.015, now);
+      dGain.gain.exponentialRampToValueAtTime(0.001, now + 3);
+      drone.start(now); drone.stop(now + 3);
+    }
+
+    timeoutId = setTimeout(playNadaswaram, 800 + Math.random() * 1200);
+  }
+})();
+
+// ===== I18N =====
+const i18n={en:{rsvpTitle:'Confirm Your Presence',rsvpDesc:'Your response will be confirmed via WhatsApp with confetti celebration!',fullName:'Full Name',numGuests:'Number of Guests',dietPref:'Dietary Preferences',yourNote:'A Note for the Couple',submitBtn:'Send via WhatsApp & Celebrate!',qrTitle:'Digital Invitation',qrDesc:'Share this invitation with family & friends'},te:{rsvpTitle:'\u0C2E\u0C3E \u0C38\u0C28\u0C3F\u0C27\u0C3F\u0C28\u0C3F \u0C27\u0C43\u0C36\u0C4D\u0C1A\u0C3F\u0C02\u0C1A\u0C02\u0C21\u0C3F',rsvpDesc:'\u0C2E\u0C3F \u0C30\u0C3E\u0C1C\u0C3E\u0C2E\u0C28\u0C3F WhatsApp \u0C26\u0C4D\u0C35\u0C3E\u0C30\u0C3E \u0C28\u0C3F\u0C30\u0C4D\u0C27\u0C3E\u0C30\u0C3F\u0C02\u0C1A\u0C02\u0C21\u0C3F',fullName:'\u0C2A\u0C42\u0C30\u0C4D\u0C24\u0C3F \u0C2A\u0C47\u0C30\u0C41',numGuests:'\u0C05\u0C24\u0C3F\u0C25\u0C41\u0C32 \u0C38\u0C02\u0C16\u0C4D\u0C2F',dietPref:'\u0C06\u0C39\u0C3E\u0C30 \u0C06\u0C26\u0C30\u0C36\u0C3E\u0C32\u0C41',yourNote:'\u0C1C\u0C02\u0C26\u0C3E\u0C28\u0C3F\u0C15\u0C3F \u0C13\u0C15 \u0C17\u0C3E\u0C2E\u0C3E',submitBtn:'WhatsApp \u0C26\u0C4D\u0C35\u0C3E\u0C30\u0C3E \u0C2A\u0C02\u0C2A\u0C3F',qrTitle:'\u0C21\u0C3F\u0C1C\u0C3F\u0C1F\u0C32\u0C4D \u0C06\u0C39\u0C4D\u0C35\u0C3E\u0C28\u0C02',qrDesc:'\u0C08 \u0C06\u0C39\u0C4D\u0C35\u0C3E\u0C28\u0C3E\u0C28\u0C4D\u0C28\u0C3F \u0C2C\u0C02\u0C27\u0C41\u0C35\u0C41\u0C32\u0C24\u0C4B \u0C2A\u0C02\u0C1A\u0C41\u0C15\u0C02\u0C21\u0C3F'}};let curLang='en';
+document.getElementById('langEn').addEventListener('click',()=>setLang('en'));
+document.getElementById('langTe').addEventListener('click',()=>setLang('te'));
+function setLang(l){curLang=l;['langEn','langTe'].forEach(id=>{const el=document.getElementById(id);el.className=id==='lang'+l.toUpperCase()?'px-3 py-1 bg-primary text-on-primary text-label-caps font-label-caps uppercase tracking-widest border border-primary/50':'px-3 py-1 bg-surface-container text-on-surface-variant text-label-caps font-label-caps uppercase tracking-widest border border-outline-variant'});document.querySelectorAll('[data-i18n]').forEach(el=>{const k=el.dataset.i18n;if(i18n[l][k])el.textContent=i18n[l][k]})}
+
+// ===== GUEST COUNTER =====
+document.getElementById('guestPlus')?.addEventListener('click',()=>{const e=document.getElementById('guestCount');let v=parseInt(e.textContent);if(v<20)e.textContent=String(++v).padStart(2,'0')});
+document.getElementById('guestMinus')?.addEventListener('click',()=>{const e=document.getElementById('guestCount');let v=parseInt(e.textContent);if(v>1)e.textContent=String(--v).padStart(2,'0')});
+
+// ===== DIET BTNS =====
+let selDiet='';document.querySelectorAll('.diet-btn').forEach(b=>{b.addEventListener('click',function(){document.querySelectorAll('.diet-btn').forEach(x=>{x.classList.remove('bg-primary/20','border-primary','text-primary');x.classList.add('border-outline-variant')});this.classList.add('bg-primary/20','border-primary','text-primary');this.classList.remove('border-outline-variant');selDiet=this.dataset.diet})});
+
+// ===== RSVP FORM -> WHATSAPP + CONFETTI =====
+document.getElementById('rsvpForm')?.addEventListener('submit',function(e){e.preventDefault();const n=document.getElementById('guestName').value.trim(),c=document.getElementById('guestCount').textContent,d=selDiet||'No preference',m=document.getElementById('guestNote').value.trim();if(!n){alert('Please enter your name');return}window.confettiBurst&&window.confettiBurst(200);const msg=encodeURIComponent('Hi! I would like to confirm my attendance for Paavan Kumar & Mounika\'s Engagement.\n\nName: '+n+'\nGuests: '+c+'\nDietary: '+d+'\nMessage: '+(m||'Looking forward to it!'));setTimeout(()=>window.open('https://wa.me/91998514887?text='+msg,'_blank'),1000)});
+
+// ===== SHARE =====
+document.getElementById('shareBtn')?.addEventListener('click',()=>{if(navigator.share)navigator.share({title:'Paavan Kumar & Mounika Engagement',text:'Join us!',url:window.location.href});else alert('Share this link: '+window.location.href)});
+
+// ===== CALENDAR =====
+document.getElementById('calendarBtn')?.addEventListener('click',()=>{const ics='BEGIN:VCALENDAR\nVERSION:2.0\nBEGIN:VEVENT\nSUMMARY:Paavan Kumar & Mounika Engagement\nDTSTART:20260709T053000Z\nDTEND:20260709T080000Z\nLOCATION:Karuturi Function Hall, Devarapalli, AP\nDESCRIPTION:Engagement Ceremony\nEND:VEVENT\nEND:VCALENDAR';const b=new Blob([ics],{type:'text/calendar;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='engagement_paavan_mounika.ics';a.click();URL.revokeObjectURL(a.href)});
+
+// ===== QR =====
+document.getElementById('showQrBtn')?.addEventListener('click',()=>{const modal=document.getElementById('qrModal'),container=document.getElementById('qrContainer');container.innerHTML='';const img=document.createElement('img');img.src='https://chart.googleapis.com/chart?chs=200x200&cht=qr&chl='+encodeURIComponent(window.location.href)+'&choe=UTF-8';img.alt='QR';img.className='mx-auto';container.appendChild(img);modal.classList.remove('hidden');modal.classList.add('flex')});
+document.getElementById('closeQr')?.addEventListener('click',()=>{document.getElementById('qrModal').classList.add('hidden');document.getElementById('qrModal').classList.remove('flex')});
+
+// ===== COPY LINK =====
+document.getElementById('copyLinkBtn')?.addEventListener('click',()=>{navigator.clipboard.writeText(window.location.href).then(()=>{const orig=document.getElementById('copyLinkBtn').textContent;document.getElementById('copyLinkBtn').textContent='Copied!';setTimeout(()=>document.getElementById('copyLinkBtn').textContent=orig,2000)})});
+
+// ===== GUEST BOOK (localStorage) =====
+(function(){
+  const STORAGE_KEY = 'vivaham_guestbook';
+  let messages = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+  const listEl = document.getElementById('gbList');
+  const nameEl = document.getElementById('gbName');
+  const msgEl = document.getElementById('gbMsg');
+  const submitEl = document.getElementById('gbSubmit');
+  const statusEl = document.getElementById('gbStatus');
+
+  function render() {
+    if (messages.length === 0) {
+      listEl.innerHTML = '<p class="text-body-md text-on-surface-variant/60 italic">No messages yet. Be the first to bless the couple!</p>';
+      return;
+    }
+    listEl.innerHTML = messages.slice().reverse().map(m => `
+      <div class="guest-msg border-b border-outline-variant/30 pb-3 mb-3">
+        <p class="text-body-md font-bold text-primary">${m.name}</p>
+        <p class="text-body-md text-on-surface-variant">${m.message}</p>
+        <p class="text-label-caps text-on-surface-variant/40 mt-1">${new Date(m.time).toLocaleDateString()}</p>
+      </div>
+    `).join('');
+  }
+
+  submitEl?.addEventListener('click', () => {
+    const name = nameEl.value.trim();
+    const message = msgEl.value.trim();
+    if (!name || !message) { statusEl.textContent = 'Please fill in both fields'; return; }
+    messages.push({ name, message, time: Date.now() });
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(messages));
+    nameEl.value = '';
+    msgEl.value = '';
+    statusEl.textContent = 'Message posted! Thank you!';
+    render();
+    setTimeout(() => statusEl.textContent = '', 3000);
+    // Confetti for guest book too
+    window.confettiBurst && window.confettiBurst(60);
+  });
+
+  render();
+})();
+
+// ===== STREAM URL =====
+document.getElementById('streamUrl')?.addEventListener('input', function() {
+  document.getElementById('streamLink').href = this.value || 'https://www.youtube.com/watch?v=';
+});
+
+// ===== COUNTDOWN =====
+(function(){const target=new Date('2026-07-09T11:00:00').getTime();function u(){const diff=target-Date.now();if(diff<0){['heroDays','heroHrs','heroMin','heroSec'].forEach(id=>document.getElementById(id).textContent='00');return}document.getElementById('heroDays').textContent=String(Math.floor(diff/86400000)).padStart(2,'0');document.getElementById('heroHrs').textContent=String(Math.floor((diff%86400000)/3600000)).padStart(2,'0');document.getElementById('heroMin').textContent=String(Math.floor((diff%3600000)/60000)).padStart(2,'0');document.getElementById('heroSec').textContent=String(Math.floor((diff%60000)/1000)).padStart(2,'0')}u();setInterval(u,1000)})();
+
+// ===== SCROLL REVEAL =====
+(function(){const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('revealed')})},{threshold:0.1});document.querySelectorAll('.reveal-section').forEach(s=>obs.observe(s))})();
+
+// ===== PARALLAX =====
+addEventListener('scroll',()=>{document.querySelectorAll('.side-decor .decor-inner').forEach(el=>{el.style.transform='translateY('+(scrollY*0.15)+'px)'})});
+
+</script>
+</body>
+</html>
